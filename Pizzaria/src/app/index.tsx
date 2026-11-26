@@ -1,71 +1,86 @@
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+
 import FoodCard from "../components/FoodCards";
 import { foods } from "../constants/foods";
 
+function Xadrez() {
+  return (
+    <View style={styles.checkered}>
+      {[0, 1].map((row) => (
+        <View key={row} style={styles.checkeredRow}>
+          {Array.from({ length: 70 }).map((_, i) => (
+            <View
+              key={i}
+              style={{
+                width: 7,
+                height: 7,
+                backgroundColor: (i + row) % 2 === 0 ? "#ffffff" : "#C62F1B",
+              }}
+            />
+          ))}
+        </View>
+      ))}
+    </View>
+  );
+}
+
 export default function HomeScreen() {
   return (
-    <div style={styles.page}>
-      <div style={styles.container}>
+    <ScrollView style={styles.page}>
+      <View style={styles.container}>
 
-        <div style={styles.header}>
-          <p style={styles.greeting}>
-            Olá! 👋
-          </p>
+        <View style={styles.header}>
+          <Text style={styles.greeting}>Olá! 👋</Text>
 
-          <h1 style={styles.title}>
-            O que deseja comer hoje?
-          </h1>
-        </div>
+          <Text style={styles.title}>O que deseja comer hoje?</Text>
+        </View>
 
-        <div style={styles.banner}>
-          <div style={styles.checkered} />
+        <View style={styles.banner}>
+          <Xadrez />
 
-          <p style={styles.offer}>
-            OFERTA ESPECIAL
-          </p>
+          <Text style={styles.offer}>OFERTA ESPECIAL</Text>
 
-          <h2 style={styles.bannerTitle}>
-            Pizza Grande + Refri
-          </h2>
+          <Text style={styles.bannerTitle}>Pizza Grande + Refri</Text>
 
-          <p style={styles.bannerText}>
+          <Text style={styles.bannerText}>
             Uma combinação perfeita para seu pedido.
-          </p>
+          </Text>
 
-          <button style={styles.button}>
-            <span style={styles.buttonText}>
-              Peça agora
-            </span>
-          </button>
-        </div>
+          <TouchableOpacity style={styles.button}>
+            <Text style={styles.buttonText}>Peça agora</Text>
+          </TouchableOpacity>
+        </View>
 
-        <h2 style={styles.sectionTitle}>
-          Categorias
-        </h2>
+        <Text style={styles.sectionTitle}>Categorias</Text>
 
-        <div style={styles.categories}>
+        <View style={styles.categories}>
 
-          <button style={styles.category}>
-            <span style={styles.emoji}>🍕</span>
-            <span>Tradicionais</span>
-          </button>
+          <TouchableOpacity style={styles.category}>
+            <Text style={styles.emoji}>🍕</Text>
+            <Text style={styles.categoryText}>Tradicionais</Text>
+          </TouchableOpacity>
 
-          <button style={styles.category}>
-            <span style={styles.emoji}>🍫</span>
-            <span>Doces</span>
-          </button>
+          <TouchableOpacity style={styles.category}>
+            <Text style={styles.emoji}>🍫</Text>
+            <Text style={styles.categoryText}>Doces</Text>
+          </TouchableOpacity>
 
-          <button style={styles.category}>
-            <span style={styles.emoji}>🥤</span>
-            <span>Bebidas</span>
-          </button>
+          <TouchableOpacity style={styles.category}>
+            <Text style={styles.emoji}>🥤</Text>
+            <Text style={styles.categoryText}>Bebidas</Text>
+          </TouchableOpacity>
 
-        </div>
+        </View>
 
-        <h2 style={styles.sectionTitle}>
-          Mais pedidos
-        </h2>
+        <Text style={styles.sectionTitle}>Mais pedidos</Text>
 
-        <div style={styles.foods}>
+        <View style={styles.foods}>
           {foods.map((food) => (
             <FoodCard
               key={food.id}
@@ -74,27 +89,26 @@ export default function HomeScreen() {
               emoji={food.emoji}
             />
           ))}
-        </div>
+        </View>
 
-      </div>
-    </div>
+      </View>
+    </ScrollView>
   );
 }
 
-const styles = {
+const styles = StyleSheet.create({
 
   page: {
-    minHeight: "100vh",
+    flex: 1,
     backgroundColor: "#FFF8EC",
   },
 
   container: {
+    width: "100%",
     maxWidth: 430,
-    margin: "0 auto",
-    boxSizing: "border-box",
-    padding: "0 20px 40px 20px",
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-    color: "#2A1D17",
+    alignSelf: "center",
+    paddingHorizontal: 20,
+    paddingBottom: 40,
   },
 
   header: {
@@ -103,25 +117,24 @@ const styles = {
   },
 
   greeting: {
-    margin: 0,
     fontSize: 16,
     color: "#7A6A5F",
   },
 
   title: {
-    margin: "5px 0 0 0",
+    marginTop: 5,
     fontSize: 28,
     fontWeight: "bold",
+    color: "#2A1D17",
   },
 
   banner: {
-    position: "relative",
     overflow: "hidden",
-    display: "flex",
-    flexDirection: "column",
     backgroundColor: "#C62F1B",
     borderRadius: 16,
-    padding: "39px 25px 25px 25px",
+    paddingTop: 39,
+    paddingHorizontal: 25,
+    paddingBottom: 25,
   },
 
   checkered: {
@@ -130,41 +143,40 @@ const styles = {
     left: 0,
     right: 0,
     height: 14,
-    background:
-      "repeating-conic-gradient(#ffffff 0% 25%, #C62F1B 0% 50%) 0 0 / 14px 14px",
+    overflow: "hidden",
+  },
+
+  checkeredRow: {
+    flexDirection: "row",
   },
 
   offer: {
-    margin: 0,
     color: "#ffffff",
     fontSize: 13,
     fontWeight: "bold",
   },
 
   bannerTitle: {
-    margin: "8px 0 0 0",
+    marginTop: 8,
     color: "#ffffff",
     fontSize: 25,
     fontWeight: "bold",
   },
 
   bannerText: {
-    margin: "8px 0 0 0",
+    marginTop: 8,
     color: "#ffffff",
     fontSize: 15,
   },
 
   button: {
-    display: "flex",
-    alignItems: "center",
     height: 44,
-    padding: "0 24px",
+    paddingHorizontal: 24,
     backgroundColor: "#ffffff",
     borderRadius: 999,
     marginTop: 20,
     alignSelf: "flex-start",
-    border: "none",
-    cursor: "pointer",
+    justifyContent: "center",
   },
 
   buttonText: {
@@ -174,28 +186,29 @@ const styles = {
   },
 
   sectionTitle: {
-    margin: "30px 0 15px 0",
+    marginTop: 30,
+    marginBottom: 15,
     fontSize: 22,
     fontWeight: "bold",
+    color: "#2A1D17",
   },
 
   categories: {
-    display: "flex",
     flexDirection: "row",
     justifyContent: "space-between",
   },
 
   category: {
-    display: "flex",
-    flexDirection: "column",
     width: "30%",
     backgroundColor: "#ffffff",
-    padding: "18px 0",
+    paddingVertical: 18,
     borderRadius: 16,
     alignItems: "center",
-    border: "1px solid #EBDCC4",
-    cursor: "pointer",
-    fontFamily: "inherit",
+    borderWidth: 1,
+    borderColor: "#EBDCC4",
+  },
+
+  categoryText: {
     fontSize: 14,
     color: "#2A1D17",
   },
@@ -206,10 +219,9 @@ const styles = {
   },
 
   foods: {
-    display: "flex",
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
   },
 
-} as const;
+});
