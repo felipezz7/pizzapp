@@ -1,15 +1,14 @@
 # Pizzaria Delivery
 
-* Descrição
+## Descrição
 
 Pizzaria é um aplicativo mobile de delivery de pizzas, inspirado no iFood, feito com React Native e Expo. A tela inicial apresenta um banner de oferta especial, as categorias (Tradicionais, Doces e Bebidas) e os produtos mais pedidos. O cliente adiciona os produtos a um carrinho de compras, vê o total e finaliza o pedido.
 
-* Objetivo
+## Objetivo
 
 Facilitar o pedido de pizzas pelo celular. O aplicativo permite visualizar os produtos disponíveis, montar o pedido em um carrinho, remover itens que não quer mais, acompanhar a quantidade de itens e o valor total, e finalizar a compra de forma simples.
 
-
-* Tecnologias utilizadas
+## Tecnologias utilizadas
 
 - React Native
 - Expo (SDK 57) e Expo Router
@@ -18,8 +17,7 @@ Facilitar o pedido de pizzas pelo celular. O aplicativo permite visualizar os pr
 - Git
 - GitHub
 
-
-* Funcionalidades
+## Funcionalidades
 
 - ✓ Visualização de produtos
 - ✓ Categorias de produtos (Tradicionais, Doces e Bebidas)
@@ -29,33 +27,35 @@ Facilitar o pedido de pizzas pelo celular. O aplicativo permite visualizar os pr
 - ✓ Cálculo do valor total
 - ✓ Finalização da compra com mensagem de confirmação
 
+## Estrutura do projeto
 
-* Estrutura do projeto
-
+```
 src/
 ├── app/
-│   ├── _layout.tsx
-│   ├── index.tsx   
-│   └── explore.tsx
+│   ├── _layout.tsx      # layout com a navegação por abas
+│   ├── index.tsx        # tela inicial (banner, categorias, produtos e carrinho)
+│   └── explore.tsx      # segunda aba (exemplo do template do Expo)
 ├── components/
-│   ├── Carrinho.tsx
-│   ├── FoodCards.tsx
-│   └── app-tabs.tsx
+│   ├── Carrinho.tsx     # lista do carrinho, remover item, total e finalizar compra
+│   ├── FoodCards.tsx    # card de produto com o botão Adicionar
+│   └── app-tabs.tsx     # abas de navegação
 ├── constants/
-│   ├── foods.ts
-│   └── theme.ts
-└── global.css
+│   ├── foods.ts         # dados dos produtos
+│   └── theme.ts         # cores e espaçamentos
+└── global.css           # estilos do Tailwind
+```
 
+## Como executar
 
-* Como executar
+Requisitos: Node.js instalado e o app Expo Go no celular, em uma versão compatível com o SDK 57 (disponível em [expo.dev/go](https://expo.dev/go)). O celular e o computador devem estar na mesma rede Wi-Fi.
 
-Requisitos: Node.js instalado e o app Expo Go no celular, em uma versão compatível com o SDK 57. O celular e o computador devem estar na mesma rede Wi-Fi.
-
-- Comandos no terminal:
+```bash
 npm install
 npx expo start
+```
 
 Depois, abra o Expo Go e leia o QR code que aparece no terminal.
 
+## Desenvolvedor
 
-* Desenvolvedor: Felipe Viegas da Silva
+Felipe Viegas da Silva
