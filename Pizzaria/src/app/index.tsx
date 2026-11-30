@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   ScrollView,
   StyleSheet,
@@ -6,9 +7,11 @@ import {
   View,
 } from "react-native";
 
+import Carrinho, { type ItemCarrinho } from "../components/Carrinho";
 import FoodCard from "../components/FoodCards";
 import { foods } from "../constants/foods";
 
+// Faixa xadrez do topo do banner (2 linhas de quadradinhos de 7px)
 function Xadrez() {
   return (
     <View style={styles.checkered}>
@@ -31,6 +34,23 @@ function Xadrez() {
 }
 
 export default function HomeScreen() {
+  const [itens, setItens] = useState<ItemCarrinho[]>([]);
+  const [mensagem, setMensagem] = useState("");
+
+  function adicionar(item: ItemCarrinho) {
+    setItens([...itens, item]);
+    setMensagem("");
+  }
+
+  function remover(posicao: number) {
+    setItens(itens.filter((_, i) => i !== posicao));
+  }
+
+  function finalizar() {
+    setItens([]);
+    setMensagem("Compra realizada com sucesso!");
+  }
+
   return (
     <ScrollView style={styles.page}>
       <View style={styles.container}>
@@ -87,9 +107,17 @@ export default function HomeScreen() {
               name={food.name}
               price={food.price}
               emoji={food.emoji}
+              onAdd={() => adicionar(food)}
             />
           ))}
         </View>
+
+        <Carrinho
+          itens={itens}
+          mensagem={mensagem}
+          onRemove={remover}
+          onFinalizar={finalizar}
+        />
 
       </View>
     </ScrollView>
